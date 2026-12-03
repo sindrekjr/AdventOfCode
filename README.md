@@ -1,6 +1,14 @@
 # Advent of Code
 Solutions in C#, Rust, and Zig.
 
+## 2026
+
+|    | Puzzle | Solution | Notes |
+|----|--------|----------|-------|
+| 1  | [Dusty Shed](https://adventofcode.com/2026/day/1) | [Rust](/AdventOfCode.Solutions.Rust/src/y2026/d01.rs) | |
+| 2  | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [Rust](/AdventOfCode.Solutions.Rust/src/y2026/d02.rs) | |
+| 3  | [Foggy Forest](https://adventofcode.com/2026/day/3) | [Rust](/AdventOfCode.Solutions.Rust/src/y2026/d03.rs) | |
+
 ## 2025
 
 |    | Puzzle | Solution | Notes |
