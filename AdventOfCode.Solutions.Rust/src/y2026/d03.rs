@@ -14,32 +14,21 @@ struct Day03;
 #[allow(unused_variables)]
 impl Solution for Day03 {
     fn solve_part_one(input: String) -> Option<String> {
-        let map: Vec<HashSet<usize>> = input
-            .lines()
-            .map(|line| {
-                line.chars()
-                    .enumerate()
-                    .filter_map(move |(x, ch)| if ch == '#' { Some(x) } else { None })
-                    .collect()
-            })
-            .collect();
-        let length = map.len();
+        let length = input.lines().next().unwrap().len();
+        let trees = map_points(&input);
 
         let mut squares: u32 = 0;
-        for y in 0..length - 1 {
-            for x in 0..length - 1 {
-                if !map[y].contains(&x) {
+        for &(x, y) in &trees {
+            for p in 1..length - x {
+                if y + p >= length {
                     continue;
                 }
 
-                for p in 1..length - x {
-                    if y + p >= map.len() { continue; }
-                    let x2 = x + p;
-                    let y2 = y + p;
-                    if map[y].contains(&x2) && map[y2].contains(&x) && map[y2].contains(&x2) {
-                        // println!("Found square at {:?} {:?} {:?} {:?}", (x, y), (x2, y), (x, y2), (x2, y2));
-                        squares += 1;
-                    }
+                let x2 = x + p;
+                let y2 = y + p;
+                if trees.contains(&(x, y2)) && trees.contains(&(x2, y)) && trees.contains(&(x2, y2))
+                {
+                    squares += 1;
                 }
             }
         }
@@ -48,6 +37,41 @@ impl Solution for Day03 {
     }
 
     fn solve_part_two(input: String) -> Option<String> {
-        None
+        let length = input.lines().next().unwrap().len();
+        let trees = map_points(&input);
+
+        let mut squares = 0;
+        for &(x, y) in &trees {
+            for a in 1..length - x {
+                for b in 0..=x.min(a.max(length)) {
+                    if trees.contains(&(x + a, y + b))
+                        && trees.contains(&(x + a - b, y + a + b))
+                        && trees.contains(&(x - b, y + a))
+                    {
+                        squares += 1;
+                    }
+                }
+            }
+        }
+
+        Some(squares.to_string())
     }
+}
+
+fn map_points(input: &str) -> HashSet<(usize, usize)> {
+    input
+        .lines()
+        .enumerate()
+        .flat_map(|(y, line)| {
+            line.chars().enumerate().filter_map(
+                move |(x, ch)| {
+                    if ch == '#' {
+                        Some((x, y))
+                    } else {
+                        None
+                    }
+                },
+            )
+        })
+        .collect()
 }
