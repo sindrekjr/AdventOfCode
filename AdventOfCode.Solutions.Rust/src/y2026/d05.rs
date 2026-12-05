@@ -14,10 +14,7 @@ struct Day05;
 #[allow(unused_variables)]
 impl Solution for Day05 {
     fn solve_part_one(input: String) -> Option<String> {
-        let buttons: Vec<_> = input
-            .split_whitespace()
-            .map(|str| parse_button(str))
-            .collect();
+        let buttons: Vec<_> = input.split_whitespace().map(parse_button).collect();
 
         let mut results: HashSet<u64> = HashSet::new();
         for a in &buttons {
@@ -48,7 +45,27 @@ impl Solution for Day05 {
     }
 
     fn solve_part_two(input: String) -> Option<String> {
-        None
+        let buttons: Vec<_> = input.split_whitespace().map(parse_button).collect();
+
+        let mut results: HashSet<u64> = HashSet::new();
+        let mut queue: Vec<u64> = vec![0];
+
+        while let Some(display) = queue.pop() {
+            if !results.insert(display) {
+                continue;
+            }
+
+            queue.extend(
+                buttons
+                    .iter()
+                    .map(|button| match press_button(display, button) {
+                        pressed if pressed <= 9999 => pressed,
+                        _ => display,
+                    }),
+            );
+        }
+
+        Some(results.into_iter().sum::<u64>().to_string())
     }
 }
 
