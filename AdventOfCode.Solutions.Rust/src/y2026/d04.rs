@@ -41,26 +41,26 @@ fn calculate_barcode_cost(barcode: &str) -> usize {
     }
 
     let bytes = barcode.as_bytes();
-    'start: for i in colour_count..=bytes.len() {
-        for j in 0..i {
-            let mut first_ch = None;
+    (colour_count..=bytes.len())
+        .find(|&i| {
+            (0..i).all(|j| {
+                let mut first_ch = None;
 
-            for k in (j..bytes.len()).step_by(i) {
-                let ch = bytes[k];
-                if ch == b'?' {
-                    continue;
+                for k in (j..bytes.len()).step_by(i) {
+                    let ch = bytes[k];
+                    if ch == b'?' {
+                        continue;
+                    }
+
+                    match first_ch {
+                        None => first_ch = Some(ch),
+                        Some(target) if target != ch => return false,
+                        _ => {}
+                    }
                 }
 
-                match first_ch {
-                    None => first_ch = Some(ch),
-                    Some(target) if target != ch => continue 'start,
-                    _ => {}
-                }
-            }
-        }
-
-        return i;
-    }
-
-    panic!()
+                true
+            })
+        })
+        .unwrap()
 }
