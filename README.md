@@ -10,6 +10,7 @@ Solutions in C#, Rust, and Zig.
 | 3  | [Foggy Forest](https://adventofcode.com/2026/day/3) | [Rust](/AdventOfCode.Solutions.Rust/src/y2026/d03.rs) | |
 | 4  | [Perilous Pier](https://adventofcode.com/2026/day/4) | [Rust](/AdventOfCode.Solutions.Rust/src/y2026/d04.rs) | |
 | 5  | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | [Rust](/AdventOfCode.Solutions.Rust/src/y2026/d05.rs) | |
+| 6  | [Obscured Airfield](https://adventofcode.com/2026/day/6) | [Rust](/AdventOfCode.Solutions.Rust/src/y2026/d06.rs) | |
 
 
 ## 2025
