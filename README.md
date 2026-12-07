@@ -11,6 +11,7 @@ Solutions in C#, Rust, and Zig.
 | 4  | [Perilous Pier](https://adventofcode.com/2026/day/4) | [Rust](/AdventOfCode.Solutions.Rust/src/y2026/d04.rs) | |
 | 5  | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | [Rust](/AdventOfCode.Solutions.Rust/src/y2026/d05.rs) | |
 | 6  | [Obscured Airfield](https://adventofcode.com/2026/day/6) | [Rust](/AdventOfCode.Solutions.Rust/src/y2026/d06.rs) | |
+| 7  | [Obscured Airfield](https://adventofcode.com/2026/day/7) | [Rust](/AdventOfCode.Solutions.Rust/src/y2026/d07.rs) | |
 
 
 ## 2025
